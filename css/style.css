@@ -1,0 +1,23 @@
+/* Temel sayfa düzeni */
+body {
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* Aktif menü bağlantısı */
+.navbar-nav .nav-link.active {
+  font-weight: 600;
+}
+
+/* Alt bilgi */
+footer {
+  background-color: #ffffff;
+  border-top: 1px solid #dee2e6;
+  font-size: 0.9rem;
+}
