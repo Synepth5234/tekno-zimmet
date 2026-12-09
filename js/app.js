@@ -231,6 +231,144 @@ function varlikSil(id) {
   filtreleVeListele();
 }
 
+// Yeni kayıt için en büyük ID değerinin bir fazlasını hesapla
+function yeniIdHesapla(varliklar) {
+  let enBuyukId = 0;
+
+  varliklar.forEach(function (varlik) {
+    if (varlik.id > enBuyukId) {
+      enBuyukId = varlik.id;
+    }
+  });
+
+  return enBuyukId + 1;
+}
+
+// Formdaki hata sınıflarını temizle
+function formHatalariniTemizle() {
+  const alanIdleri = [
+    "cihazAdi",
+    "cihazKategori",
+    "seriNo",
+    "departman",
+    "durum",
+    "zimmetliKisi"
+  ];
+
+  alanIdleri.forEach(function (alanId) {
+    const alan = document.getElementById(alanId);
+    if (alan) {
+      alan.classList.remove("is-invalid");
+    }
+  });
+}
+
+// Yeni varlık formunu doğrula ve kaydet
+function varlikFormunuKaydet(e) {
+  e.preventDefault();
+  formHatalariniTemizle();
+
+  const cihazAdiAlani = document.getElementById("cihazAdi");
+  const kategoriAlani = document.getElementById("cihazKategori");
+  const seriNoAlani = document.getElementById("seriNo");
+  const departmanAlani = document.getElementById("departman");
+  const durumAlani = document.getElementById("durum");
+  const zimmetliAlani = document.getElementById("zimmetliKisi");
+  const formMesaj = document.getElementById("formMesaj");
+
+  const ad = cihazAdiAlani.value.trim();
+  const kategori = kategoriAlani.value.trim();
+  const seriNo = seriNoAlani.value.trim();
+  const departman = departmanAlani.value.trim();
+  const durum = durumAlani.value.trim();
+  const zimmetli = zimmetliAlani.value.trim();
+
+  const varliklar = verileriGetir();
+  let hataVar = false;
+
+  if (ad === "" || ad.length < 3) {
+    cihazAdiAlani.classList.add("is-invalid");
+    document.getElementById("cihazAdiHata").textContent =
+      "Donanım adı boş bırakılamaz ve en az 3 karakter olmalıdır.";
+    hataVar = true;
+  }
+
+  if (kategori === "") {
+    kategoriAlani.classList.add("is-invalid");
+    hataVar = true;
+  }
+
+  if (seriNo === "" || seriNo.length < 4) {
+    seriNoAlani.classList.add("is-invalid");
+    document.getElementById("seriNoHata").textContent =
+      "Seri numarası boş bırakılamaz ve en az 4 karakter olmalıdır.";
+    hataVar = true;
+  } else {
+    let seriNoVarMi = false;
+    varliklar.forEach(function (varlik) {
+      if (varlik.seriNo.toLowerCase() === seriNo.toLowerCase()) {
+        seriNoVarMi = true;
+      }
+    });
+
+    if (seriNoVarMi) {
+      seriNoAlani.classList.add("is-invalid");
+      document.getElementById("seriNoHata").textContent =
+        "Bu seri numarası zaten kayıtlı.";
+      hataVar = true;
+    }
+  }
+
+  if (departman === "") {
+    departmanAlani.classList.add("is-invalid");
+    hataVar = true;
+  }
+
+  if (durum === "") {
+    durumAlani.classList.add("is-invalid");
+    hataVar = true;
+  }
+
+  if (durum === "Zimmette" && zimmetli === "") {
+    zimmetliAlani.classList.add("is-invalid");
+    hataVar = true;
+  }
+
+  if (hataVar) {
+    if (formMesaj) {
+      formMesaj.className = "alert alert-danger";
+      formMesaj.textContent = "Lütfen formdaki hatalı alanları kontrol ediniz.";
+    }
+    return;
+  }
+
+  let zimmetliDegeri = zimmetli;
+  if (zimmetliDegeri === "") {
+    zimmetliDegeri = "-";
+  }
+
+  const yeniVarlik = {
+    id: yeniIdHesapla(varliklar),
+    ad: ad,
+    kategori: kategori,
+    seriNo: seriNo,
+    departman: departman,
+    zimmetli: zimmetliDegeri,
+    durum: durum
+  };
+
+  varliklar.push(yeniVarlik);
+  verileriKaydet(varliklar);
+
+  // Önce formu sıfırla, ardından başarı mesajını göster
+  document.getElementById("varlikFormu").reset();
+  if (formMesaj) {
+    formMesaj.className = "alert alert-success";
+    formMesaj.innerHTML =
+      'Yeni varlık kaydı başarıyla eklendi. <a href="varliklar.html" class="alert-link">Varlık Listesine Git</a>';
+  }
+}
+
 // Sayfa yüklendiğinde ilgili bölümleri çalıştır
 document.addEventListener("DOMContentLoaded", function () {
   if (document.getElementById("toplamSayi")) {
@@ -264,6 +402,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
         filtreleVeListele();
       });
+    });
+  }
+
+  if (document.getElementById("varlikFormu")) {
+    const varlikFormu = document.getElementById("varlikFormu");
+    varlikFormu.addEventListener("submit", varlikFormunuKaydet);
+
+    varlikFormu.addEventListener("reset", function () {
+      formHatalariniTemizle();
+      const formMesaj = document.getElementById("formMesaj");
+      if (formMesaj) {
+        formMesaj.className = "alert d-none";
+        formMesaj.textContent = "";
+      }
     });
   }
 });
