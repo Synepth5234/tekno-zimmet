@@ -4,6 +4,7 @@ const PERSONEL_ANAHTARI = "teknoZimmetPersoneller";
 let seciliDurum = "Tümü";
 const sayfaBasinaKayit = 5;
 let aktifSayfa = 1;
+let personelAktifSayfa = 1;
 
 const varsayilanPersoneller = [
   {
@@ -863,6 +864,67 @@ function personelDepartmaniniSec(adSoyad, departmanSelectId) {
   }
 }
 
+// Personel sayfa numarasını değiştir ve listeyi yenile
+function personelSayfaDegistir(yeniSayfa) {
+  personelAktifSayfa = yeniSayfa;
+  personelTabloCiz();
+}
+
+// Personel tablosu için Bootstrap sayfalama butonlarını oluştur
+function personelSayfalamaCiz(toplamSayfa) {
+  const sayfalamaAlani = document.getElementById("personelSayfalama");
+  if (!sayfalamaAlani) {
+    return;
+  }
+
+  if (toplamSayfa <= 1) {
+    sayfalamaAlani.innerHTML = "";
+    return;
+  }
+
+  let sayfalamaHtml = "";
+
+  if (personelAktifSayfa === 1) {
+    sayfalamaHtml +=
+      '<li class="page-item disabled"><button type="button" class="page-link" disabled>Önceki</button></li>';
+  } else {
+    sayfalamaHtml +=
+      '<li class="page-item"><button type="button" class="page-link" onclick="personelSayfaDegistir(' +
+      (personelAktifSayfa - 1) +
+      ')">Önceki</button></li>';
+  }
+
+  for (let i = 1; i <= toplamSayfa; i++) {
+    if (i === personelAktifSayfa) {
+      sayfalamaHtml +=
+        '<li class="page-item active" aria-current="page"><button type="button" class="page-link" onclick="personelSayfaDegistir(' +
+        i +
+        ')">' +
+        i +
+        "</button></li>";
+    } else {
+      sayfalamaHtml +=
+        '<li class="page-item"><button type="button" class="page-link" onclick="personelSayfaDegistir(' +
+        i +
+        ')">' +
+        i +
+        "</button></li>";
+    }
+  }
+
+  if (personelAktifSayfa === toplamSayfa) {
+    sayfalamaHtml +=
+      '<li class="page-item disabled"><button type="button" class="page-link" disabled>Sonraki</button></li>';
+  } else {
+    sayfalamaHtml +=
+      '<li class="page-item"><button type="button" class="page-link" onclick="personelSayfaDegistir(' +
+      (personelAktifSayfa + 1) +
+      ')">Sonraki</button></li>';
+  }
+
+  sayfalamaAlani.innerHTML = sayfalamaHtml;
+}
+
 // Personel tablosunu arama ve departman filtresine göre çiz
 function personelTabloCiz() {
   const tabloGovdesi = document.getElementById("personelTablosu");
@@ -874,6 +936,8 @@ function personelTabloCiz() {
   const aramaAlani = document.getElementById("personelArama");
   const filtreAlani = document.getElementById("departmanFiltre");
   const bosMesaj = document.getElementById("personelBosMesaj");
+  const kayitBilgisi = document.getElementById("personelKayitBilgisi");
+  const sayfalamaAlani = document.getElementById("personelSayfalama");
 
   const arananMetin = aramaAlani ? aramaAlani.value.trim().toLowerCase() : "";
   const seciliDepartman = filtreAlani ? filtreAlani.value : "Tümü";
@@ -897,6 +961,12 @@ function personelTabloCiz() {
     if (bosMesaj) {
       bosMesaj.classList.remove("d-none");
     }
+    if (kayitBilgisi) {
+      kayitBilgisi.textContent = "Toplam 0 personel";
+    }
+    if (sayfalamaAlani) {
+      sayfalamaAlani.innerHTML = "";
+    }
     return;
   }
 
@@ -904,9 +974,33 @@ function personelTabloCiz() {
     bosMesaj.classList.add("d-none");
   }
 
+  const toplamSayfa = Math.ceil(filtrelenmis.length / sayfaBasinaKayit);
+  if (personelAktifSayfa > toplamSayfa) {
+    personelAktifSayfa = toplamSayfa;
+  }
+  if (personelAktifSayfa < 1) {
+    personelAktifSayfa = 1;
+  }
+
+  const baslangic = (personelAktifSayfa - 1) * sayfaBasinaKayit;
+  const bitis = baslangic + sayfaBasinaKayit;
+  const sayfaPersonelleri = filtrelenmis.slice(baslangic, bitis);
+  const gosterilenBitis = baslangic + sayfaPersonelleri.length;
+
+  if (kayitBilgisi) {
+    kayitBilgisi.textContent =
+      "Toplam " +
+      filtrelenmis.length +
+      " personelden " +
+      (baslangic + 1) +
+      "-" +
+      gosterilenBitis +
+      " arası gösteriliyor";
+  }
+
   let satirlarHtml = "";
 
-  filtrelenmis.forEach(function (personel, indeks) {
+  sayfaPersonelleri.forEach(function (personel, indeks) {
     const zimmetSayisi = zimmetSayisiHesapla(personel.adSoyad);
     let zimmetRozeti =
       '<span class="badge bg-light text-dark border">0 cihaz</span>';
@@ -917,7 +1011,7 @@ function personelTabloCiz() {
 
     satirlarHtml +=
       "<tr>" +
-      "<td>" + (indeks + 1) + "</td>" +
+      "<td>" + (baslangic + indeks + 1) + "</td>" +
       "<td><div>" + personel.adSoyad + '</div><small class="text-muted">' + personel.eposta + "</small></td>" +
       '<td><span class="badge bg-secondary">' + personel.departman + "</span></td>" +
       "<td>" + personel.unvan + "</td>" +
@@ -930,6 +1024,7 @@ function personelTabloCiz() {
   });
 
   tabloGovdesi.innerHTML = satirlarHtml;
+  personelSayfalamaCiz(toplamSayfa);
 }
 
 // Personel formundaki hata sınıflarını temizle
@@ -1295,12 +1390,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const personelArama = document.getElementById("personelArama");
     if (personelArama) {
-      personelArama.addEventListener("input", personelTabloCiz);
+      personelArama.addEventListener("input", function () {
+        personelAktifSayfa = 1;
+        personelTabloCiz();
+      });
     }
 
     const departmanFiltre = document.getElementById("departmanFiltre");
     if (departmanFiltre) {
-      departmanFiltre.addEventListener("change", personelTabloCiz);
+      departmanFiltre.addEventListener("change", function () {
+        personelAktifSayfa = 1;
+        personelTabloCiz();
+      });
     }
   }
 
