@@ -1,6 +1,6 @@
 /* Temel sayfa düzeni */
 body {
-  background-color: #f8f9fa;
+  background-color: #f4f6f9;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -10,14 +10,71 @@ main {
   flex: 1;
 }
 
-/* Aktif menü bağlantısı */
+/* Üst menü */
+.navbar.bg-dark {
+  background-color: #1e293b !important;
+}
+
+.navbar-nav .nav-link {
+  border-radius: 6px;
+  padding: 0.45rem 0.75rem;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
 .navbar-nav .nav-link.active {
   font-weight: 600;
+}
+
+/* Kartlar */
+.card {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.5rem 1rem rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Tablolar */
+.table thead th {
+  background-color: #f8fafc;
+  color: #475569;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.table th,
+.table td {
+  vertical-align: middle;
 }
 
 /* Alt bilgi */
 footer {
   background-color: #ffffff;
-  border-top: 1px solid #dee2e6;
+  border-top: 1px solid #e2e8f0;
   font-size: 0.9rem;
+}
+
+/* Mobil düzenlemeler */
+@media (max-width: 768px) {
+  .card:hover {
+    transform: none;
+  }
+
+  h1.h3 {
+    font-size: 1.35rem;
+  }
+
+  .display-6 {
+    font-size: 1.75rem;
+  }
 }
