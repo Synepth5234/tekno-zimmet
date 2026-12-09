@@ -1,13 +1,15 @@
 // Yerel depolama anahtarı ve başlangıç verileri
 const DEPO_ANAHTARI = "teknoZimmetVerileri";
 let seciliDurum = "Tümü";
+const sayfaBasinaKayit = 5;
+let aktifSayfa = 1;
 
 const varsayilanVarliklar = [
   {
     id: 1,
     ad: "Dizüstü Bilgisayar Pro 14",
-    kategori: "Bilgisayar",
-    seriNo: "TZ-2026-001",
+    kategori: "Laptop",
+    seriNo: "TZ-1001",
     departman: "Yazılım",
     zimmetli: "Ahmet Yılmaz",
     durum: "Zimmette"
@@ -16,34 +18,34 @@ const varsayilanVarliklar = [
     id: 2,
     ad: "24 inç IPS Monitör",
     kategori: "Monitör",
-    seriNo: "TZ-2026-002",
+    seriNo: "TZ-1002",
     departman: "Muhasebe",
     zimmetli: "Zeynep Kaya",
     durum: "Zimmette"
   },
   {
     id: 3,
-    ad: "Masaüstü İş İstasyonu",
-    kategori: "Bilgisayar",
-    seriNo: "TZ-2026-003",
-    departman: "Bilgi İşlem",
+    ad: "Yönetilebilir Gigabit Switch",
+    kategori: "Ağ Cihazı",
+    seriNo: "TZ-1003",
+    departman: "Sistem ve Ağ",
+    zimmetli: "Emre Aydın",
+    durum: "Zimmette"
+  },
+  {
+    id: 4,
+    ad: "Kablosuz Klavye ve Fare Seti",
+    kategori: "Çevre Birimi",
+    seriNo: "TZ-1004",
+    departman: "İnsan Kaynakları",
     zimmetli: "-",
     durum: "Depoda"
   },
   {
-    id: 4,
-    ad: "10 inç Kurumsal Tablet",
-    kategori: "Tablet",
-    seriNo: "TZ-2026-004",
-    departman: "Satış",
-    zimmetli: "Mehmet Demir",
-    durum: "Zimmette"
-  },
-  {
     id: 5,
     ad: "Çok Fonksiyonlu Lazer Yazıcı",
-    kategori: "Çevre Birimi",
-    seriNo: "TZ-2026-005",
+    kategori: "Yazıcı",
+    seriNo: "TZ-1005",
     departman: "İnsan Kaynakları",
     zimmetli: "-",
     durum: "Arızalı"
@@ -52,10 +54,64 @@ const varsayilanVarliklar = [
     id: 6,
     ad: "27 inç Ofis Monitörü",
     kategori: "Monitör",
-    seriNo: "TZ-2026-006",
-    departman: "Bilgi İşlem",
+    seriNo: "TZ-1006",
+    departman: "Depo",
     zimmetli: "-",
     durum: "Depoda"
+  },
+  {
+    id: 7,
+    ad: "Geliştirici Dizüstü Bilgisayar 16",
+    kategori: "Laptop",
+    seriNo: "TZ-1007",
+    departman: "Yazılım",
+    zimmetli: "Elif Şahin",
+    durum: "Zimmette"
+  },
+  {
+    id: 8,
+    ad: "Kurumsal Wi-Fi Erişim Noktası",
+    kategori: "Ağ Cihazı",
+    seriNo: "TZ-1008",
+    departman: "Sistem ve Ağ",
+    zimmetli: "Burak Çelik",
+    durum: "Zimmette"
+  },
+  {
+    id: 9,
+    ad: "USB-C Çoklayıcı ve Dock",
+    kategori: "Çevre Birimi",
+    seriNo: "TZ-1009",
+    departman: "Yazılım",
+    zimmetli: "Canan Arslan",
+    durum: "Zimmette"
+  },
+  {
+    id: 10,
+    ad: "Ofis Dizüstü Bilgisayar 15",
+    kategori: "Laptop",
+    seriNo: "TZ-1010",
+    departman: "Depo",
+    zimmetli: "-",
+    durum: "Depoda"
+  },
+  {
+    id: 11,
+    ad: "Renkli Ağ Yazıcısı",
+    kategori: "Yazıcı",
+    seriNo: "TZ-1011",
+    departman: "Muhasebe",
+    zimmetli: "-",
+    durum: "Arızalı"
+  },
+  {
+    id: 12,
+    ad: "32 inç Tasarım Monitörü",
+    kategori: "Monitör",
+    seriNo: "TZ-1012",
+    departman: "Yazılım",
+    zimmetli: "Mehmet Demir",
+    durum: "Zimmette"
   }
 ];
 
@@ -146,7 +202,116 @@ function sonHareketleriListele() {
   tabloGovdesi.innerHTML = satirlarHtml;
 }
 
-// Varlık listesi tablosunu verilen diziye göre çiz
+// Gösterge panelindeki kategori dağılımını progress barlarla çiz
+function kategoriDagilimiGuncelle() {
+  const alan = document.getElementById("kategoriDagilimi");
+  if (!alan) {
+    return;
+  }
+
+  const varliklar = verileriGetir();
+  if (varliklar.length === 0) {
+    alan.innerHTML = '<p class="text-muted small mb-0">Gösterilecek kayıt bulunmuyor.</p>';
+    return;
+  }
+
+  const sayimlar = {};
+  varliklar.forEach(function (varlik) {
+    if (sayimlar[varlik.kategori]) {
+      sayimlar[varlik.kategori]++;
+    } else {
+      sayimlar[varlik.kategori] = 1;
+    }
+  });
+
+  const toplam = varliklar.length;
+  const kategoriler = Object.keys(sayimlar);
+  let icerikHtml = "";
+
+  kategoriler.forEach(function (kategori) {
+    const adet = sayimlar[kategori];
+    const yuzde = Math.round((adet / toplam) * 100);
+
+    icerikHtml +=
+      '<div class="mb-3">' +
+      '<div class="d-flex justify-content-between small mb-1">' +
+      "<span>" + kategori + "</span>" +
+      '<span class="text-muted">' + adet + " cihaz (%" + yuzde + ")</span>" +
+      "</div>" +
+      '<div class="progress" style="height: 8px;">' +
+      '<div class="progress-bar bg-primary" role="progressbar" style="width: ' + yuzde + '%" aria-valuenow="' + yuzde + '" aria-valuemin="0" aria-valuemax="100"></div>' +
+      "</div>" +
+      "</div>";
+  });
+
+  alan.innerHTML = icerikHtml;
+}
+
+// Sayfa numarasını değiştir ve listeyi yenile
+function sayfaDegistir(yeniSayfa) {
+  aktifSayfa = yeniSayfa;
+  filtreleVeListele();
+}
+
+// Bootstrap sayfalama butonlarını oluştur
+function sayfalamaCiz(toplamSayfa) {
+  const sayfalamaAlani = document.getElementById("sayfalama");
+  if (!sayfalamaAlani) {
+    return;
+  }
+
+  if (toplamSayfa <= 1) {
+    sayfalamaAlani.innerHTML = "";
+    return;
+  }
+
+  let sayfalamaHtml = "";
+
+  // Önceki butonu
+  if (aktifSayfa === 1) {
+    sayfalamaHtml +=
+      '<li class="page-item disabled"><button type="button" class="page-link" disabled>Önceki</button></li>';
+  } else {
+    sayfalamaHtml +=
+      '<li class="page-item"><button type="button" class="page-link" onclick="sayfaDegistir(' +
+      (aktifSayfa - 1) +
+      ')">Önceki</button></li>';
+  }
+
+  // Sayfa numaraları
+  for (let i = 1; i <= toplamSayfa; i++) {
+    if (i === aktifSayfa) {
+      sayfalamaHtml +=
+        '<li class="page-item active" aria-current="page"><button type="button" class="page-link" onclick="sayfaDegistir(' +
+        i +
+        ')">' +
+        i +
+        "</button></li>";
+    } else {
+      sayfalamaHtml +=
+        '<li class="page-item"><button type="button" class="page-link" onclick="sayfaDegistir(' +
+        i +
+        ')">' +
+        i +
+        "</button></li>";
+    }
+  }
+
+  // Sonraki butonu
+  if (aktifSayfa === toplamSayfa) {
+    sayfalamaHtml +=
+      '<li class="page-item disabled"><button type="button" class="page-link" disabled>Sonraki</button></li>';
+  } else {
+    sayfalamaHtml +=
+      '<li class="page-item"><button type="button" class="page-link" onclick="sayfaDegistir(' +
+      (aktifSayfa + 1) +
+      ')">Sonraki</button></li>';
+  }
+
+  sayfalamaAlani.innerHTML = sayfalamaHtml;
+}
+
+// Varlık listesi tablosunu verilen diziye göre sayfalı olarak çiz
 function tabloCiz(liste) {
   const tabloGovdesi = document.getElementById("tumVarliklarTablosu");
   if (!tabloGovdesi) {
@@ -154,11 +319,19 @@ function tabloCiz(liste) {
   }
 
   const kayitYokMesaji = document.getElementById("kayitYokMesaji");
+  const kayitBilgisi = document.getElementById("kayitBilgisi");
+  const sayfalamaAlani = document.getElementById("sayfalama");
 
   if (liste.length === 0) {
     tabloGovdesi.innerHTML = "";
     if (kayitYokMesaji) {
       kayitYokMesaji.classList.remove("d-none");
+    }
+    if (kayitBilgisi) {
+      kayitBilgisi.textContent = "Toplam 0 kayıt";
+    }
+    if (sayfalamaAlani) {
+      sayfalamaAlani.innerHTML = "";
     }
     return;
   }
@@ -167,12 +340,36 @@ function tabloCiz(liste) {
     kayitYokMesaji.classList.add("d-none");
   }
 
+  const toplamSayfa = Math.ceil(liste.length / sayfaBasinaKayit);
+  if (aktifSayfa > toplamSayfa) {
+    aktifSayfa = toplamSayfa;
+  }
+  if (aktifSayfa < 1) {
+    aktifSayfa = 1;
+  }
+
+  const baslangic = (aktifSayfa - 1) * sayfaBasinaKayit;
+  const bitis = baslangic + sayfaBasinaKayit;
+  const sayfaKayitlari = liste.slice(baslangic, bitis);
+  const gosterilenBitis = baslangic + sayfaKayitlari.length;
+
+  if (kayitBilgisi) {
+    kayitBilgisi.textContent =
+      "Toplam " +
+      liste.length +
+      " kayıttan " +
+      (baslangic + 1) +
+      "-" +
+      gosterilenBitis +
+      " arası gösteriliyor";
+  }
+
   let satirlarHtml = "";
 
-  liste.forEach(function (varlik, indeks) {
+  sayfaKayitlari.forEach(function (varlik, indeks) {
     satirlarHtml +=
       "<tr>" +
-      "<td>" + (indeks + 1) + "</td>" +
+      "<td>" + (baslangic + indeks + 1) + "</td>" +
       "<td>" + varlik.ad + "</td>" +
       "<td>" + varlik.kategori + "</td>" +
       "<td>" + varlik.seriNo + "</td>" +
@@ -187,6 +384,7 @@ function tabloCiz(liste) {
   });
 
   tabloGovdesi.innerHTML = satirlarHtml;
+  sayfalamaCiz(toplamSayfa);
 }
 
 // Arama kutusu ve durum filtresine göre verileri süz
@@ -485,18 +683,26 @@ document.addEventListener("DOMContentLoaded", function () {
     sonHareketleriListele();
   }
 
+  if (document.getElementById("kategoriDagilimi")) {
+    kategoriDagilimiGuncelle();
+  }
+
   if (document.getElementById("tumVarliklarTablosu")) {
     filtreleVeListele();
 
     const aramaKutusu = document.getElementById("aramaKutusu");
     if (aramaKutusu) {
-      aramaKutusu.addEventListener("input", filtreleVeListele);
+      aramaKutusu.addEventListener("input", function () {
+        aktifSayfa = 1;
+        filtreleVeListele();
+      });
     }
 
     const filtreButonlari = document.querySelectorAll(".filtre-butonu");
     filtreButonlari.forEach(function (buton) {
       buton.addEventListener("click", function () {
         seciliDurum = buton.getAttribute("data-durum");
+        aktifSayfa = 1;
 
         filtreButonlari.forEach(function (digerButon) {
           digerButon.classList.remove("btn-primary");

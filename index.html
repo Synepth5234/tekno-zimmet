@@ -13,7 +13,7 @@
   <!-- header -->
   <header>
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-      <div class="container">
+      <div class="container-fluid px-3 px-lg-5">
         <a class="navbar-brand" href="index.html">
           <img src="images/logo.svg" alt="TeknoZimmet Logo" width="30" height="30" class="me-2">TeknoZimmet
         </a>
@@ -40,8 +40,8 @@
     </nav>
   </header>
 
-  <!--Ana icerik -->
-  <main class="container py-4">
+  <!-- Ana İçerik -->
+  <main class="container-fluid px-3 px-lg-5 py-4">
     <!-- zimmet ozeti-->
     <section class="mb-5">
       <div class="mb-4">
@@ -87,37 +87,69 @@
       </div>
     </section>
 
-    <!-- Son Kayıtlar -->
+    <!-- Son Kayıtlar ve Yan Kartlar -->
     <section>
-      <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2 class="h5 mb-0">Son Kayıtlar</h2>
-        <a href="varliklar.html" class="btn btn-outline-primary btn-sm">Tümünü Gör</a>
-      </div>
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h5 mb-0">Son Kayıtlar</h2>
+            <a href="varliklar.html" class="btn btn-outline-primary btn-sm">Tümünü Gör</a>
+          </div>
 
-      <div class="card shadow-sm">
-        <div class="table-responsive">
-          <table class="table table-hover align-middle mb-0">
-            <thead class="table-light">
-              <tr>
-                <th scope="col">Donanım Adı</th>
-                <th scope="col">Seri No</th>
-                <th scope="col">Departman</th>
-                <th scope="col">Zimmetli</th>
-                <th scope="col">Durum</th>
-              </tr>
-            </thead>
-            <tbody id="sonHareketlerTablosu"></tbody>
-          </table>
+          <div class="card shadow-sm">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th scope="col">Donanım Adı</th>
+                    <th scope="col">Seri No</th>
+                    <th scope="col">Departman</th>
+                    <th scope="col">Zimmetli</th>
+                    <th scope="col">Durum</th>
+                  </tr>
+                </thead>
+                <tbody id="sonHareketlerTablosu"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 d-flex flex-column gap-4">
+          <!-- Kategori Dağılımı -->
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h2 class="h6 fw-bold mb-3">Kategori Dağılımı</h2>
+              <div id="kategoriDagilimi"></div>
+            </div>
+          </div>
+
+          <!-- Hızlı İşlemler -->
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h2 class="h6 fw-bold mb-3">Hızlı İşlemler</h2>
+              <div class="d-grid gap-2">
+                <a href="talep-ekle.html" class="btn btn-primary btn-sm">
+                  <i class="bi bi-plus-lg me-1"></i>Yeni Varlık Ekle
+                </a>
+                <a href="varliklar.html" class="btn btn-outline-secondary btn-sm">
+                  <i class="bi bi-list-ul me-1"></i>Tüm Listeyi Yönet
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- footer -->
+  <!-- Alt Bilgi -->
   <footer class="py-3 mt-auto">
-    <div class="container d-flex flex-column flex-sm-row justify-content-between text-muted gap-2">
-      <span>&copy; 2026 TeknoZimmet</span>
-      <span>Web Programlama Dersi — BT Varlık ve Zimmet Takip Projesi</span>
+    <div class="container-fluid px-3 px-lg-5 d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 text-center text-md-start">
+      <div>
+        <strong class="text-dark">TeknoZimmet</strong>
+        <span class="text-muted ms-1 d-block d-sm-inline">— Kurumsal Donanım ve Zimmet Takip Sistemi</span>
+      </div>
+      <span class="text-muted">&copy; 2026 TeknoZimmet</span>
     </div>
   </footer>
 
