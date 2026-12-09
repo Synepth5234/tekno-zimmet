@@ -11,63 +11,63 @@ const varsayilanPersoneller = [
     adSoyad: "Ahmet Yılmaz",
     departman: "Yazılım",
     unvan: "Kıdemli Yazılım Uzmanı",
-    eposta: "ahmet.yilmaz@teknozimmet.local"
+    eposta: "ahmet.yilmaz@teknozimmet.test"
   },
   {
     id: 2,
     adSoyad: "Zeynep Kaya",
     departman: "Muhasebe",
     unvan: "Muhasebe Uzmanı",
-    eposta: "zeynep.kaya@teknozimmet.local"
+    eposta: "zeynep.kaya@teknozimmet.test"
   },
   {
     id: 3,
     adSoyad: "Emre Aydın",
     departman: "Sistem ve Ağ",
     unvan: "Ağ Yöneticisi",
-    eposta: "emre.aydin@teknozimmet.local"
+    eposta: "emre.aydin@teknozimmet.test"
   },
   {
     id: 4,
     adSoyad: "Elif Şahin",
     departman: "Yazılım",
     unvan: "Ön Yüz Geliştirici",
-    eposta: "elif.sahin@teknozimmet.local"
+    eposta: "elif.sahin@teknozimmet.test"
   },
   {
     id: 5,
     adSoyad: "Burak Çelik",
     departman: "Sistem ve Ağ",
     unvan: "Sistem Destek Uzmanı",
-    eposta: "burak.celik@teknozimmet.local"
+    eposta: "burak.celik@teknozimmet.test"
   },
   {
     id: 6,
     adSoyad: "Canan Arslan",
     departman: "Yazılım",
     unvan: "Test Mühendisi",
-    eposta: "canan.arslan@teknozimmet.local"
+    eposta: "canan.arslan@teknozimmet.test"
   },
   {
     id: 7,
     adSoyad: "Mehmet Demir",
     departman: "Yazılım",
     unvan: "Arayüz Tasarımcısı",
-    eposta: "mehmet.demir@teknozimmet.local"
+    eposta: "mehmet.demir@teknozimmet.test"
   },
   {
     id: 8,
     adSoyad: "Selin Yıldız",
     departman: "İnsan Kaynakları",
     unvan: "İK Uzmanı",
-    eposta: "selin.yildiz@teknozimmet.local"
+    eposta: "selin.yildiz@teknozimmet.test"
   },
   {
     id: 9,
     adSoyad: "Kemal Koç",
     departman: "Depo",
     unvan: "Depo Sorumlusu",
-    eposta: "kemal.koc@teknozimmet.local"
+    eposta: "kemal.koc@teknozimmet.test"
   }
 ];
 
