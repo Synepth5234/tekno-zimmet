@@ -34,12 +34,6 @@ main {
 .card {
   border: 1px solid #e2e8f0;
   border-radius: 10px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0.5rem 1rem rgba(15, 23, 42, 0.08) !important;
 }
 
 /* Tablolar */
@@ -66,10 +60,6 @@ footer {
 
 /* Mobil düzenlemeler */
 @media (max-width: 768px) {
-  .card:hover {
-    transform: none;
-  }
-
   h1.h3 {
     font-size: 1.35rem;
   }

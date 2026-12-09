@@ -31,6 +31,9 @@
             <li class="nav-item">
               <a class="nav-link active" aria-current="page" href="talep-ekle.html">Yeni Kayıt</a>
             </li>
+            <li class="nav-item">
+              <a class="nav-link" href="personeller.html">Personeller</a>
+            </li>
           </ul>
           <span class="navbar-text text-light d-flex align-items-center">
             <img src="images/avatar.svg" alt="BT Yöneticisi" width="30" height="30" class="me-2">BT Yöneticisi
@@ -103,8 +106,10 @@
 
                 <div class="col-12 col-md-6">
                   <label for="zimmetliKisi" class="form-label">Zimmetli Personel</label>
-                  <input type="text" id="zimmetliKisi" class="form-control" placeholder="Personel girin">
-                  <div id="zimmetliKisiHata" class="invalid-feedback">Durum "Zimmette" seçiliyse zimmetli personel adı zorunludur.</div>
+                  <select id="zimmetliKisi" class="form-select">
+                    <option value="">Zimmetsiz</option>
+                  </select>
+                  <div id="zimmetliKisiHata" class="invalid-feedback">Durum "Zimmette" seçiliyse zimmetli personel seçilmelidir.</div>
                 </div>
 
                 <div class="col-12 d-flex gap-2 pt-2">

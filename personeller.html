@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TeknoZimmet | Personeller</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Üst Menü -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container-fluid px-3 px-lg-5">
+        <a class="navbar-brand" href="index.html">
+          <img src="images/logo.svg" alt="TeknoZimmet Logo" width="30" height="30" class="me-2">TeknoZimmet
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu" aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="anaMenu">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Gösterge Paneli</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="varliklar.html">Varlık Listesi</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="talep-ekle.html">Yeni Kayıt</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="personeller.html">Personeller</a>
+            </li>
+          </ul>
+          <span class="navbar-text text-light d-flex align-items-center">
+            <img src="images/avatar.svg" alt="BT Yöneticisi" width="30" height="30" class="me-2">BT Yöneticisi
+          </span>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Ana İçerik -->
+  <main class="container-fluid px-3 px-lg-5 py-4">
+    <!-- Sayfa Başlığı -->
+    <section class="mb-4">
+      <h1 class="h3 mb-2">Personel ve Departman Yönetimi</h1>
+      <p class="text-muted mb-0">
+        Kurum içi personelleri görüntüleyebilir, yeni personel ekleyebilir veya departman değişikliklerini varlık kayıtlarına otomatik yansıtabilirsiniz.
+      </p>
+    </section>
+
+    <!-- Personel Ekleme ve Liste Bölümü -->
+    <section class="row g-4">
+      <!-- Yeni Personel Formu -->
+      <div class="col-lg-4">
+        <div class="card shadow-sm">
+          <div class="card-body p-4">
+            <h2 class="h5 mb-3">Yeni Personel Ekle</h2>
+
+            <div id="personelMesaj" class="alert d-none" role="alert"></div>
+
+            <form id="personelFormu" novalidate>
+              <div class="mb-3">
+                <label for="personelAd" class="form-label">Ad Soyad</label>
+                <input type="text" id="personelAd" class="form-control" placeholder="Ad soyad girin">
+                <div id="personelAdHata" class="invalid-feedback">Ad soyad en az 3 karakter olmalıdır.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="personelDepartman" class="form-label">Departman</label>
+                <select id="personelDepartman" class="form-select">
+                  <option value="">Seçiniz...</option>
+                  <option value="Yazılım">Yazılım</option>
+                  <option value="Sistem ve Ağ">Sistem ve Ağ</option>
+                  <option value="İnsan Kaynakları">İnsan Kaynakları</option>
+                  <option value="Muhasebe">Muhasebe</option>
+                  <option value="Depo">Depo</option>
+                </select>
+                <div class="invalid-feedback">Lütfen bir departman seçiniz.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="personelUnvan" class="form-label">Ünvan / Görev</label>
+                <input type="text" id="personelUnvan" class="form-control" placeholder="Örn: Yazılım Uzmanı">
+                <div class="invalid-feedback">Ünvan / görev alanı boş bırakılamaz.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="personelEposta" class="form-label">E-posta</label>
+                <input type="email" id="personelEposta" class="form-control" placeholder="Örn: ad.soyad@teknozimmet.local">
+                <div id="personelEpostaHata" class="invalid-feedback">Geçerli bir e-posta adresi giriniz.</div>
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100">Kaydet</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Personel Listesi -->
+      <div class="col-lg-8">
+        <div class="card shadow-sm">
+          <div class="card-body border-bottom">
+            <div class="row g-3 align-items-center">
+              <div class="col-12 col-md-7">
+                <input type="text" id="personelArama" class="form-control" placeholder="Ad soyad, ünvan veya e-posta ara...">
+              </div>
+              <div class="col-12 col-md-5">
+                <select id="departmanFiltre" class="form-select" aria-label="Departman filtresi">
+                  <option value="Tümü">Tüm Departmanlar</option>
+                  <option value="Yazılım">Yazılım</option>
+                  <option value="Sistem ve Ağ">Sistem ve Ağ</option>
+                  <option value="İnsan Kaynakları">İnsan Kaynakları</option>
+                  <option value="Muhasebe">Muhasebe</option>
+                  <option value="Depo">Depo</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Ad Soyad</th>
+                  <th scope="col">Departman</th>
+                  <th scope="col">Ünvan</th>
+                  <th scope="col">Zimmetli Cihaz</th>
+                  <th scope="col">İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="personelTablosu"></tbody>
+            </table>
+          </div>
+
+          <div id="personelBosMesaj" class="text-center text-muted py-4 d-none">
+            <img src="images/kayit-yok.svg" alt="Kayıt bulunamadı" width="110" height="88" class="mb-2">
+            <p class="mb-0">Arama veya filtre kriterlerine uygun personel bulunamadı.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Alt Bilgi -->
+  <footer class="py-3 mt-auto">
+    <div class="container-fluid px-3 px-lg-5 d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 text-center text-md-start">
+      <div>
+        <strong class="text-dark">TeknoZimmet</strong>
+        <span class="text-muted ms-1 d-block d-sm-inline">— Kurumsal Donanım ve Zimmet Takip Sistemi</span>
+      </div>
+      <span class="text-muted">&copy; 2026 TeknoZimmet</span>
+    </div>
+  </footer>
+
+  <!-- Personel Düzenleme Modalı -->
+  <div class="modal fade" id="personelDuzenleModal" tabindex="-1" aria-labelledby="personelModalBaslik" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="personelModalBaslik">Departman ve Ünvan Güncelle</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+        </div>
+        <form id="personelDuzenleFormu" novalidate>
+          <div class="modal-body">
+            <div id="personelDuzenleHata" class="alert alert-danger d-none py-2" role="alert"></div>
+            <input type="hidden" id="duzenlePersonelId">
+
+            <div class="mb-3">
+              <label for="duzenlePersonelAd" class="form-label">Ad Soyad</label>
+              <input type="text" id="duzenlePersonelAd" class="form-control" readonly>
+            </div>
+
+            <div class="mb-3">
+              <label for="duzenlePersonelDepartman" class="form-label">Departman</label>
+              <select id="duzenlePersonelDepartman" class="form-select">
+                <option value="Yazılım">Yazılım</option>
+                <option value="Sistem ve Ağ">Sistem ve Ağ</option>
+                <option value="İnsan Kaynakları">İnsan Kaynakları</option>
+                <option value="Muhasebe">Muhasebe</option>
+                <option value="Depo">Depo</option>
+              </select>
+            </div>
+
+            <div class="mb-0">
+              <label for="duzenlePersonelUnvan" class="form-label">Ünvan / Görev</label>
+              <input type="text" id="duzenlePersonelUnvan" class="form-control" placeholder="Ünvan girin">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+            <button type="submit" class="btn btn-primary">Değişiklikleri Kaydet</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
