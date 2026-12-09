@@ -13,6 +13,7 @@ main {
 /* Üst menü */
 .navbar.bg-dark {
   background-color: #1e293b !important;
+  border-bottom: 3px solid #f97316;
 }
 
 .navbar-nav .nav-link {
@@ -20,20 +21,52 @@ main {
   padding: 0.45rem 0.75rem;
 }
 
-.navbar-nav .nav-link:hover,
-.navbar-nav .nav-link.active {
-  background-color: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
+.navbar-nav .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #fdba74;
 }
 
 .navbar-nav .nav-link.active {
+  background-color: rgba(249, 115, 22, 0.2);
+  border-bottom: 2px solid #f97316;
+  color: #ffffff;
   font-weight: 600;
+}
+
+/* Sayfa ana başlığı */
+h1.h3 {
+  border-left: 4px solid #f97316;
+  padding-left: 0.65rem;
 }
 
 /* Kartlar */
 .card {
   border: 1px solid #e2e8f0;
   border-radius: 10px;
+}
+
+/* Turuncu buton vurgusu */
+.btn-primary {
+  --bs-btn-bg: #f97316;
+  --bs-btn-border-color: #f97316;
+  --bs-btn-hover-bg: #ea580c;
+  --bs-btn-hover-border-color: #ea580c;
+  --bs-btn-active-bg: #c2410c;
+  --bs-btn-active-border-color: #c2410c;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #ea580c;
+  --bs-btn-border-color: #f97316;
+  --bs-btn-hover-bg: #f97316;
+  --bs-btn-hover-border-color: #f97316;
+  --bs-btn-active-bg: #ea580c;
+  --bs-btn-active-border-color: #ea580c;
+}
+
+.page-item.active .page-link {
+  background-color: #f97316;
+  border-color: #f97316;
 }
 
 /* Tablolar */
@@ -54,7 +87,7 @@ main {
 /* Alt bilgi */
 footer {
   background-color: #ffffff;
-  border-top: 1px solid #e2e8f0;
+  border-top: 2px solid rgba(249, 115, 22, 0.4);
   font-size: 0.9rem;
 }
 
