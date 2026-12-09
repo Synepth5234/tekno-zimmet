@@ -1,6 +1,7 @@
 // Yerel depolama anahtarları ve başlangıç verileri
 const DEPO_ANAHTARI = "teknoZimmetVerileri";
 const PERSONEL_ANAHTARI = "teknoZimmetPersoneller";
+const MESAJ_ANAHTARI = "teknoZimmetMesajlar";
 let seciliDurum = "Tümü";
 const sayfaBasinaKayit = 5;
 let aktifSayfa = 1;
@@ -1416,4 +1417,168 @@ document.addEventListener("DOMContentLoaded", function () {
       .getElementById("personelDuzenleFormu")
       .addEventListener("submit", departmanGuncelle);
   }
+
+  if (document.getElementById("gonderilenMesajlarListesi")) {
+    mesajlariListele();
+  }
+
+  if (document.getElementById("iletisimFormu")) {
+    const iletisimFormu = document.getElementById("iletisimFormu");
+    iletisimFormu.addEventListener("submit", iletisimFormuGonder);
+
+    iletisimFormu.addEventListener("reset", function () {
+      iletisimFormHatalariniTemizle();
+      const bildirim = document.getElementById("iletisimBildirim");
+      if (bildirim) {
+        bildirim.className = "alert d-none";
+        bildirim.textContent = "";
+      }
+    });
+  }
 });
+
+// Destek ve iletişim mesajlarını localStorage üzerinden getir
+function mesajlariGetir() {
+  const kayitliMesajlar = localStorage.getItem(MESAJ_ANAHTARI);
+  if (kayitliMesajlar) {
+    return JSON.parse(kayitliMesajlar);
+  }
+  return [];
+}
+
+// Destek mesajlarını localStorage üzerine kaydet
+function mesajlariKaydet(liste) {
+  localStorage.setItem(MESAJ_ANAHTARI, JSON.stringify(liste));
+}
+
+// HTML içine yazılacak metinlerde özel karakterleri temizle
+function metinGuvenliYap(metin) {
+  return metin
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+}
+
+// Gönderilen destek taleplerini iletişim sayfasında listele
+function mesajlariListele() {
+  const listeAlani = document.getElementById("gonderilenMesajlarListesi");
+  if (!listeAlani) {
+    return;
+  }
+
+  const mesajlar = mesajlariGetir();
+  if (mesajlar.length === 0) {
+    listeAlani.innerHTML =
+      '<p class="text-muted mb-0">Henüz gönderilmiş bir destek talebi bulunmuyor.</p>';
+    return;
+  }
+
+  const siraliMesajlar = mesajlar.slice().reverse();
+  let icerikHtml = '<div class="list-group list-group-flush">';
+
+  siraliMesajlar.forEach(function (kayit) {
+    icerikHtml +=
+      '<div class="list-group-item px-0 py-3">' +
+      '<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">' +
+      '<span class="badge bg-secondary">' + metinGuvenliYap(kayit.konu) + "</span>" +
+      '<small class="text-muted">' + metinGuvenliYap(kayit.tarih) + "</small>" +
+      "</div>" +
+      '<div class="fw-semibold">' + metinGuvenliYap(kayit.adSoyad) + ' <small class="text-muted fw-normal">(' + metinGuvenliYap(kayit.eposta) + ")</small></div>" +
+      '<p class="text-muted mb-0 mt-1">' + metinGuvenliYap(kayit.mesaj) + "</p>" +
+      "</div>";
+  });
+
+  icerikHtml += "</div>";
+  listeAlani.innerHTML = icerikHtml;
+}
+
+// İletişim formundaki hata sınıflarını temizle
+function iletisimFormHatalariniTemizle() {
+  const alanIdleri = [
+    "iletisimAd",
+    "iletisimEposta",
+    "iletisimKonu",
+    "iletisimMesaj"
+  ];
+
+  alanIdleri.forEach(function (alanId) {
+    const alan = document.getElementById(alanId);
+    if (alan) {
+      alan.classList.remove("is-invalid");
+    }
+  });
+}
+
+// İletişim ve destek formunu doğrula ve kaydet
+function iletisimFormuGonder(e) {
+  e.preventDefault();
+  iletisimFormHatalariniTemizle();
+
+  const adAlani = document.getElementById("iletisimAd");
+  const epostaAlani = document.getElementById("iletisimEposta");
+  const konuAlani = document.getElementById("iletisimKonu");
+  const mesajAlani = document.getElementById("iletisimMesaj");
+  const bildirimKutusu = document.getElementById("iletisimBildirim");
+
+  const adSoyad = adAlani.value.trim();
+  const eposta = epostaAlani.value.trim();
+  const konu = konuAlani.value.trim();
+  const mesaj = mesajAlani.value.trim();
+  let hataVar = false;
+
+  if (adSoyad === "" || adSoyad.length < 3) {
+    adAlani.classList.add("is-invalid");
+    hataVar = true;
+  }
+
+  if (
+    eposta === "" ||
+    !eposta.includes("@") ||
+    !eposta.includes(".") ||
+    eposta.includes(" ")
+  ) {
+    epostaAlani.classList.add("is-invalid");
+    hataVar = true;
+  }
+
+  if (konu === "") {
+    konuAlani.classList.add("is-invalid");
+    hataVar = true;
+  }
+
+  if (mesaj === "" || mesaj.length < 10) {
+    mesajAlani.classList.add("is-invalid");
+    hataVar = true;
+  }
+
+  if (hataVar) {
+    if (bildirimKutusu) {
+      bildirimKutusu.className = "alert alert-danger";
+      bildirimKutusu.textContent =
+        "Lütfen formdaki eksik veya hatalı alanları kontrol ediniz.";
+    }
+    return;
+  }
+
+  const mesajlar = mesajlariGetir();
+  const yeniMesaj = {
+    id: yeniIdHesapla(mesajlar),
+    adSoyad: adSoyad,
+    eposta: eposta,
+    konu: konu,
+    mesaj: mesaj,
+    tarih: new Date().toLocaleString("tr-TR")
+  };
+
+  mesajlar.push(yeniMesaj);
+  mesajlariKaydet(mesajlar);
+
+  document.getElementById("iletisimFormu").reset();
+  if (bildirimKutusu) {
+    bildirimKutusu.className = "alert alert-success";
+    bildirimKutusu.textContent =
+      "Destek talebiniz başarıyla alındı ve listeye eklendi.";
+  }
+
+  mesajlariListele();
+}
