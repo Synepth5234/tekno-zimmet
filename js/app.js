@@ -145,6 +145,31 @@ function durumRozetiOlustur(durum) {
   }
 }
 
+// Kategori adına göre 26px küçük SVG ikon etiketi döndür
+function kategoriIkonuGetir(kategori) {
+  let dosya = "images/cevre.svg";
+
+  if (kategori === "Laptop" || kategori === "Bilgisayar") {
+    dosya = "images/laptop.svg";
+  } else if (kategori === "Monitör") {
+    dosya = "images/monitor.svg";
+  } else if (kategori === "Ağ Cihazı") {
+    dosya = "images/ag.svg";
+  } else if (kategori === "Yazıcı") {
+    dosya = "images/yazici.svg";
+  } else if (kategori === "Çevre Birimi") {
+    dosya = "images/cevre.svg";
+  }
+
+  return (
+    '<img src="' +
+    dosya +
+    '" alt="' +
+    kategori +
+    '" width="26" height="26" class="me-2 flex-shrink-0">'
+  );
+}
+
 // Gösterge panelindeki özet sayılarını güncelle
 function ozetKartlariGuncelle() {
   const varliklar = verileriGetir();
@@ -191,7 +216,7 @@ function sonHareketleriListele() {
   sonKayitlar.forEach(function (varlik) {
     satirlarHtml +=
       "<tr>" +
-      "<td>" + varlik.ad + "</td>" +
+      '<td><div class="d-flex align-items-center">' + kategoriIkonuGetir(varlik.kategori) + "<span>" + varlik.ad + "</span></div></td>" +
       "<td>" + varlik.seriNo + "</td>" +
       "<td>" + varlik.departman + "</td>" +
       "<td>" + varlik.zimmetli + "</td>" +
@@ -370,7 +395,7 @@ function tabloCiz(liste) {
     satirlarHtml +=
       "<tr>" +
       "<td>" + (baslangic + indeks + 1) + "</td>" +
-      "<td>" + varlik.ad + "</td>" +
+      '<td><div class="d-flex align-items-center">' + kategoriIkonuGetir(varlik.kategori) + "<span>" + varlik.ad + "</span></div></td>" +
       "<td>" + varlik.kategori + "</td>" +
       "<td>" + varlik.seriNo + "</td>" +
       "<td>" + varlik.departman + "</td>" +

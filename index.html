@@ -44,11 +44,20 @@
   <main class="container-fluid px-3 px-lg-5 py-4">
     <!-- zimmet ozeti-->
     <section class="mb-5">
-      <div class="mb-4">
-        <h1 class="h3 mb-2">Gösterge Paneli</h1>
-        <p class="text-muted mb-0">
-          TeknoZimmet ile kurum içi BT donanımlarını takip edebilir, zimmetli veya depodaki cihazların durumunu tek ekrandan izleyebilirsiniz.
-        </p>
+      <div class="card shadow-sm mb-4">
+        <div class="card-body p-4">
+          <div class="row align-items-center g-3">
+            <div class="col-md-8">
+              <h1 class="h3 mb-2">Gösterge Paneli</h1>
+              <p class="text-muted mb-0">
+                TeknoZimmet ile kurum içi BT donanımlarını takip edebilir, zimmetli veya depodaki cihazların durumunu tek ekrandan izleyebilirsiniz.
+              </p>
+            </div>
+            <div class="col-md-4 text-center text-md-end">
+              <img src="images/panel-gorsel.svg" alt="BT Varlık Yönetim Görseli" class="img-fluid" style="max-height: 130px;">
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="row g-3">
@@ -114,27 +123,12 @@
           </div>
         </div>
 
-        <div class="col-lg-4 d-flex flex-column gap-4">
+        <div class="col-lg-4">
           <!-- Kategori Dağılımı -->
           <div class="card shadow-sm">
             <div class="card-body">
               <h2 class="h6 fw-bold mb-3">Kategori Dağılımı</h2>
               <div id="kategoriDagilimi"></div>
-            </div>
-          </div>
-
-          <!-- Hızlı İşlemler -->
-          <div class="card shadow-sm">
-            <div class="card-body">
-              <h2 class="h6 fw-bold mb-3">Hızlı İşlemler</h2>
-              <div class="d-grid gap-2">
-                <a href="talep-ekle.html" class="btn btn-primary btn-sm">
-                  <i class="bi bi-plus-lg me-1"></i>Yeni Varlık Ekle
-                </a>
-                <a href="varliklar.html" class="btn btn-outline-secondary btn-sm">
-                  <i class="bi bi-list-ul me-1"></i>Tüm Listeyi Yönet
-                </a>
-              </div>
             </div>
           </div>
         </div>
