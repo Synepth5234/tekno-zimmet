@@ -179,7 +179,10 @@ function tabloCiz(liste) {
       "<td>" + varlik.departman + "</td>" +
       "<td>" + varlik.zimmetli + "</td>" +
       "<td>" + durumRozetiOlustur(varlik.durum) + "</td>" +
-      '<td><button type="button" class="btn btn-outline-danger btn-sm" onclick="varlikSil(' + varlik.id + ')">Sil</button></td>' +
+      '<td class="text-nowrap">' +
+      '<button type="button" class="btn btn-outline-primary btn-sm me-1" onclick="duzenleModalAc(' + varlik.id + ')">Düzenle</button>' +
+      '<button type="button" class="btn btn-outline-danger btn-sm" onclick="varlikSil(' + varlik.id + ')">Sil</button>' +
+      "</td>" +
       "</tr>";
   });
 
@@ -228,6 +231,109 @@ function varlikSil(id) {
   });
 
   verileriKaydet(guncelListe);
+  filtreleVeListele();
+}
+
+// Düzenleme modalını seçilen kayıt bilgileriyle aç
+function duzenleModalAc(id) {
+  const modalElemani = document.getElementById("duzenleModal");
+  if (!modalElemani) {
+    return;
+  }
+
+  const varliklar = verileriGetir();
+  let seciliVarlik = null;
+
+  varliklar.forEach(function (varlik) {
+    if (varlik.id === id) {
+      seciliVarlik = varlik;
+    }
+  });
+
+  if (!seciliVarlik) {
+    return;
+  }
+
+  const hataKutusu = document.getElementById("duzenleHata");
+  if (hataKutusu) {
+    hataKutusu.classList.add("d-none");
+    hataKutusu.textContent = "";
+  }
+
+  document.getElementById("duzenleId").value = seciliVarlik.id;
+  document.getElementById("duzenleAd").value = seciliVarlik.ad;
+  document.getElementById("duzenleDurum").value = seciliVarlik.durum;
+
+  const departmanAlani = document.getElementById("duzenleDepartman");
+  let departmanVarMi = false;
+  for (let i = 0; i < departmanAlani.options.length; i++) {
+    if (departmanAlani.options[i].value === seciliVarlik.departman) {
+      departmanVarMi = true;
+    }
+  }
+  if (!departmanVarMi) {
+    const yeniSecenek = document.createElement("option");
+    yeniSecenek.value = seciliVarlik.departman;
+    yeniSecenek.textContent = seciliVarlik.departman;
+    departmanAlani.appendChild(yeniSecenek);
+  }
+  departmanAlani.value = seciliVarlik.departman;
+
+  if (seciliVarlik.zimmetli === "-") {
+    document.getElementById("duzenleZimmetli").value = "";
+  } else {
+    document.getElementById("duzenleZimmetli").value = seciliVarlik.zimmetli;
+  }
+
+  const modal = bootstrap.Modal.getOrCreateInstance(modalElemani);
+  modal.show();
+}
+
+// Modal formundaki değişiklikleri doğrula ve kaydet
+function kayitGuncelle(e) {
+  e.preventDefault();
+
+  const id = Number(document.getElementById("duzenleId").value);
+  const departman = document.getElementById("duzenleDepartman").value;
+  const durum = document.getElementById("duzenleDurum").value;
+  const zimmetli = document.getElementById("duzenleZimmetli").value.trim();
+  const hataKutusu = document.getElementById("duzenleHata");
+
+  if (durum === "Zimmette" && zimmetli === "") {
+    if (hataKutusu) {
+      hataKutusu.classList.remove("d-none");
+      hataKutusu.textContent =
+        'Durum "Zimmette" seçiliyse zimmetli personel adı boş bırakılamaz.';
+    }
+    return;
+  } else {
+    if (hataKutusu) {
+      hataKutusu.classList.add("d-none");
+      hataKutusu.textContent = "";
+    }
+  }
+
+  let zimmetliDegeri = zimmetli;
+  if (zimmetliDegeri === "") {
+    zimmetliDegeri = "-";
+  }
+
+  const varliklar = verileriGetir();
+  varliklar.forEach(function (varlik) {
+    if (varlik.id === id) {
+      varlik.departman = departman;
+      varlik.durum = durum;
+      varlik.zimmetli = zimmetliDegeri;
+    }
+  });
+
+  verileriKaydet(varliklar);
+
+  const modalElemani = document.getElementById("duzenleModal");
+  if (modalElemani) {
+    bootstrap.Modal.getOrCreateInstance(modalElemani).hide();
+  }
+
   filtreleVeListele();
 }
 
@@ -417,5 +523,11 @@ document.addEventListener("DOMContentLoaded", function () {
         formMesaj.textContent = "";
       }
     });
+  }
+
+  if (document.getElementById("duzenleFormu")) {
+    document
+      .getElementById("duzenleFormu")
+      .addEventListener("submit", kayitGuncelle);
   }
 });
